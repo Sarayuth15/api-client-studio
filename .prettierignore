@@ -1,0 +1,7 @@
+node_modules
+.next
+coverage
+public/monaco
+playwright-report
+test-results
+package-lock.json

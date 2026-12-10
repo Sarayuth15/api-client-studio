@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "DummyJSON API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "DummyJSON provides fake product, user and cart data. Write requests are simulated and not persisted."
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "GET products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://dummyjson.com/products?limit=10&skip=0&select=title,price,category"
+          }
+        },
+        {
+          "name": "GET product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://dummyjson.com/products/1"
+          }
+        },
+        {
+          "name": "Search products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://dummyjson.com/products/search?q=phone"
+          }
+        },
+        {
+          "name": "GET product categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://dummyjson.com/products/categories"
+          }
+        },
+        {
+          "name": "POST add product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://dummyjson.com/products/add",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"API Client Studio T-shirt\",\n  \"price\": 19.99,\n  \"category\": \"tops\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT update product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://dummyjson.com/products/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"iPhone Galaxy +1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH update product",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://dummyjson.com/products/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 899\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "https://dummyjson.com/products/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://dummyjson.com/users?limit=5&select=firstName,lastName,email"
+          }
+        },
+        {
+          "name": "GET user by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://dummyjson.com/users/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET placeholder image (image preview)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://dummyjson.com/image/200x120/008080/ffffff?text=API+Client+Studio"
+      }
+    },
+    {
+      "name": "GET quotes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://dummyjson.com/quotes?limit=3"
+      }
+    }
+  ]
+}

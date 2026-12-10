@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.6rem;
+  --background: oklch(0.99 0.002 240);
+  --foreground: oklch(0.18 0.02 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 250);
+  --primary: oklch(0.55 0.12 190);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.006 240);
+  --secondary-foreground: oklch(0.25 0.02 250);
+  --muted: oklch(0.955 0.006 240);
+  --muted-foreground: oklch(0.5 0.02 250);
+  --accent: oklch(0.95 0.012 200);
+  --accent-foreground: oklch(0.22 0.02 250);
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.91 0.008 240);
+  --input: oklch(0.89 0.01 240);
+  --ring: oklch(0.55 0.12 190);
+  --sidebar: oklch(0.975 0.004 240);
+}
+
+.dark {
+  --background: oklch(0.16 0.012 255);
+  --foreground: oklch(0.95 0.005 250);
+  --card: oklch(0.2 0.014 255);
+  --card-foreground: oklch(0.95 0.005 250);
+  --popover: oklch(0.21 0.014 255);
+  --popover-foreground: oklch(0.95 0.005 250);
+  --primary: oklch(0.72 0.12 190);
+  --primary-foreground: oklch(0.16 0.02 250);
+  --secondary: oklch(0.25 0.014 255);
+  --secondary-foreground: oklch(0.95 0.005 250);
+  --muted: oklch(0.24 0.014 255);
+  --muted-foreground: oklch(0.68 0.015 250);
+  --accent: oklch(0.27 0.02 220);
+  --accent-foreground: oklch(0.95 0.005 250);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(0.3 0.014 255);
+  --input: oklch(0.33 0.014 255);
+  --ring: oklch(0.72 0.12 190);
+  --sidebar: oklch(0.185 0.013 255);
+}
+
+@theme inline {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Khmer",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply h-full;
+  }
+  body {
+    @apply bg-background text-foreground min-h-full font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-primary/25;
+  }
+}
+
+/* HTTP method colours */
+.method-GET {
+  @apply text-emerald-600 dark:text-emerald-400;
+}
+.method-POST {
+  @apply text-amber-600 dark:text-amber-400;
+}
+.method-PUT {
+  @apply text-sky-600 dark:text-sky-400;
+}
+.method-PATCH {
+  @apply text-violet-600 dark:text-violet-400;
+}
+.method-DELETE {
+  @apply text-rose-600 dark:text-rose-400;
+}
+.method-HEAD {
+  @apply text-teal-600 dark:text-teal-400;
+}
+.method-OPTIONS {
+  @apply text-fuchsia-600 dark:text-fuchsia-400;
+}
+
+.search-hit {
+  @apply rounded-[2px] bg-amber-300/70 text-inherit dark:bg-amber-500/50;
+}
+.search-hit-active {
+  @apply bg-orange-400 dark:bg-orange-500;
+}
+.monaco-search-hit {
+  background: rgba(251, 191, 36, 0.45);
+}
+
+.prose-doc h2 {
+  @apply mt-10 mb-3 scroll-mt-20 text-xl font-semibold tracking-tight;
+}
+.prose-doc h3 {
+  @apply mt-6 mb-2 text-base font-semibold;
+}
+.prose-doc p {
+  @apply text-muted-foreground my-3 leading-7;
+}
+.prose-doc ul {
+  @apply text-muted-foreground my-3 list-disc space-y-1.5 pl-6;
+}
+.prose-doc ol {
+  @apply text-muted-foreground my-3 list-decimal space-y-1.5 pl-6;
+}
+.prose-doc code {
+  @apply bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-[0.85em];
+}
+.prose-doc pre {
+  @apply bg-muted/60 my-4 overflow-x-auto rounded-lg border p-4 font-mono text-xs leading-6;
+}
+.prose-doc pre code {
+  @apply bg-transparent p-0;
+}
+.prose-doc strong {
+  @apply text-foreground font-semibold;
+}
+.prose-doc a {
+  @apply text-primary font-medium underline-offset-4 hover:underline;
+}

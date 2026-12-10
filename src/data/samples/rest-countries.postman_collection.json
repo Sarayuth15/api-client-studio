@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "REST Countries API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Information about countries. Read-only API."
+  },
+  "item": [
+    {
+      "name": "GET all countries (selected fields)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://restcountries.com/v3.1/all?fields=name,capital,region,population"
+      }
+    },
+    {
+      "name": "GET country by name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://restcountries.com/v3.1/name/cambodia?fullText=true"
+      }
+    },
+    {
+      "name": "GET country by code",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://restcountries.com/v3.1/alpha/KH"
+      }
+    },
+    {
+      "name": "GET countries by region",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://restcountries.com/v3.1/region/asia?fields=name,capital"
+      }
+    },
+    {
+      "name": "GET countries by currency",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://restcountries.com/v3.1/currency/usd?fields=name"
+      }
+    }
+  ]
+}

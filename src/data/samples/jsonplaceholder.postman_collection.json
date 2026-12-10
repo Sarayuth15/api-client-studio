@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "JSONPlaceholder API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Free fake REST API for testing. Write operations (POST/PUT/PATCH/DELETE) are simulated: they return realistic responses but nothing is actually saved on the server."
+  },
+  "item": [
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "GET all posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://jsonplaceholder.typicode.com/posts"
+          }
+        },
+        {
+          "name": "GET post by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://jsonplaceholder.typicode.com/posts/1"
+          }
+        },
+        {
+          "name": "GET posts by user (query param)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://jsonplaceholder.typicode.com/posts?userId=1"
+          }
+        },
+        {
+          "name": "GET comments for post",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://jsonplaceholder.typicode.com/posts/1/comments"
+          }
+        },
+        {
+          "name": "POST a new post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://jsonplaceholder.typicode.com/posts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Hello from API Client Studio\",\n  \"body\": \"This post was created by a test request.\",\n  \"userId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT an existing post",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://jsonplaceholder.typicode.com/posts/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"title\": \"Updated title\",\n  \"body\": \"Replaced body\",\n  \"userId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH a post",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://jsonplaceholder.typicode.com/posts/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Patched title only\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE a post",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "https://jsonplaceholder.typicode.com/posts/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://jsonplaceholder.typicode.com/users"
+          }
+        },
+        {
+          "name": "GET user by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://jsonplaceholder.typicode.com/users/1"
+          }
+        },
+        {
+          "name": "GET user posts (uses environment)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/posts?userId={{userId}}",
+            "description": "Uses the {{baseUrl}} and {{userId}} variables from the active environment (\"Demo\")."
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET todos (completed)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://jsonplaceholder.typicode.com/todos?completed=true&userId=1"
+      }
+    }
+  ]
+}
